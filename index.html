@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KrastVisual — Топовые легит визуалы для Minecraft 1.21.11</title>
+  <meta name="description" content="KrastVisual — топовый легит мод визуалы для Minecraft 1.21.11. Скачай бесплатно и играй с невероятной графикой.">
+  <link rel="icon" href="mars-visual-avatar.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0e1a;
+      --bg-2: #10162b;
+      --card: rgba(255, 255, 255, 0.04);
+      --border: rgba(255, 255, 255, 0.09);
+      --accent: #a855f7;
+      --accent-2: #c084fc;
+      --text: #e8ecf8;
+      --muted: #9aa3c0;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Rajdhani', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(168, 85, 247, 0.18), transparent),
+        radial-gradient(ellipse 60% 40% at 85% 30%, rgba(192, 132, 252, 0.08), transparent),
+        radial-gradient(ellipse 60% 40% at 10% 70%, rgba(147, 51, 234, 0.12), transparent);
+      pointer-events: none;
+      z-index: -2;
+    }
+
+    .stars {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .star {
+      position: absolute;
+      border-radius: 50%;
+      background: #fff;
+      animation: twinkle linear infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.15; }
+      50% { opacity: 0.9; }
+    }
+
+    .container {
+      width: min(1150px, 92%);
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10, 14, 26, 0.75);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      font-size: 1.25rem;
+      letter-spacing: 1px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .logo img {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      box-shadow: 0 0 18px rgba(168, 85, 247, 0.45);
+    }
+
+    .logo span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.05rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 13px 30px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #1c0533;
+      box-shadow: 0 8px 30px rgba(168, 85, 247, 0.4);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 40px rgba(168, 85, 247, 0.55);
+      filter: brightness(1.08);
+    }
+
+    .btn-primary:active { transform: translateY(-1px); }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      color: var(--accent-2);
+      transform: translateY(-3px);
+    }
+
+    .btn-download { font-size: 1.15rem; padding: 18px 42px; }
+
+    .btn svg { flex-shrink: 0; }
+
+    .hero {
+      padding: 90px 0 80px;
+      text-align: center;
+      position: relative;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 18px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--card);
+      font-weight: 600;
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 26px;
+      letter-spacing: 0.5px;
+    }
+
+    .badge .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #34d399;
+      animation: pulse 1.6s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.6); }
+      50% { box-shadow: 0 0 0 8px rgba(52, 211, 153, 0); }
+    }
+
+    .hero h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(2.2rem, 6vw, 4.3rem);
+      font-weight: 900;
+      line-height: 1.15;
+      background: linear-gradient(135deg, #fff 20%, var(--accent-2) 60%, var(--accent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 22px;
+    }
+
+    .hero p {
+      font-size: clamp(1.05rem, 2vw, 1.3rem);
+      color: var(--muted);
+      max-width: 700px;
+      margin: 0 auto 38px;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .version-line {
+      margin-top: 26px;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .version-line b { color: var(--accent-2); }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-top: 60px;
+    }
+
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .stat:hover {
+      transform: translateY(-4px);
+      border-color: rgba(168, 85, 247, 0.4);
+    }
+
+    .stat b {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.7rem;
+      display: block;
+      color: var(--accent-2);
+    }
+
+    .stat span { color: var(--muted); font-weight: 600; }
+
+    section { padding: 70px 0; }
+
+    .section-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(1.5rem, 3.5vw, 2.3rem);
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .section-sub {
+      text-align: center;
+      color: var(--muted);
+      max-width: 640px;
+      margin: 0 auto 48px;
+      font-size: 1.1rem;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .feature {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+
+    .feature:hover {
+      transform: translateY(-6px);
+      border-color: rgba(168, 85, 247, 0.35);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .feature:hover::before { opacity: 1; }
+
+    .feature-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.2), rgba(192, 132, 252, 0.15));
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      margin-bottom: 18px;
+    }
+
+    .feature h3 {
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.05rem;
+      letter-spacing: 0.5px;
+    }
+
+    .feature p { color: var(--muted); }
+
+    .about {
+      background: linear-gradient(180deg, transparent, rgba(168, 85, 247, 0.05), transparent);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .about h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(1.5rem, 3.5vw, 2.3rem);
+      margin-bottom: 18px;
+      line-height: 1.25;
+    }
+
+    .about h2 span { color: var(--accent-2); }
+
+    .about p { color: var(--muted); font-size: 1.12rem; margin-bottom: 14px; }
+
+    .about-list {
+      list-style: none;
+      margin-top: 20px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .about-list li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 600;
+    }
+
+    .about-list svg { flex-shrink: 0; }
+
+    .legit-box {
+      background: rgba(52, 211, 153, 0.07);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      border-radius: 18px;
+      padding: 30px;
+    }
+
+    .legit-box h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.2rem;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #34d399;
+    }
+
+    .legit-box p { color: var(--muted); }
+
+    .download {
+      text-align: center;
+      background:
+        linear-gradient(180deg, transparent, rgba(168, 85, 247, 0.08)),
+        var(--bg-2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .download h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(1.6rem, 4vw, 2.6rem);
+      margin-bottom: 16px;
+    }
+
+    .download p { color: var(--muted); max-width: 620px; margin: 0 auto 34px; font-size: 1.1rem; }
+
+    .download-meta {
+      display: flex;
+      justify-content: center;
+      gap: 26px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .download-meta span { display: inline-flex; align-items: center; gap: 8px; }
+
+    .screenshots {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .screenshot {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+      aspect-ratio: 16 / 9;
+    }
+
+    .screenshot:hover {
+      transform: translateY(-6px);
+      border-color: rgba(168, 85, 247, 0.35);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .screenshot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .faq {
+      max-width: 760px;
+      margin: 0 auto;
+      display: grid;
+      gap: 14px;
+    }
+
+    .faq-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      color: var(--text);
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      text-align: left;
+      padding: 18px 22px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .faq-q::after {
+      content: '+';
+      font-size: 1.4rem;
+      color: var(--accent-2);
+      transition: transform 0.2s;
+    }
+
+    .faq-item.open .faq-q::after { transform: rotate(45deg); }
+
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+      color: var(--muted);
+      padding: 0 22px;
+    }
+
+    .faq-item.open .faq-a { max-height: 200px; padding: 0 22px 18px; }
+
+    footer {
+      padding: 40px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--muted);
+    }
+
+    footer .logo { justify-content: center; margin-bottom: 12px; }
+
+    footer p { font-size: 0.98rem; }
+
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #0f172a;
+      border: 1px solid rgba(52, 211, 153, 0.5);
+      color: #34d399;
+      padding: 14px 26px;
+      border-radius: 12px;
+      font-weight: 600;
+      z-index: 200;
+      opacity: 0;
+      transition: transform 0.35s, opacity 0.35s;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+    @media (max-width: 800px) {
+      .nav-links { display: none; }
+      .about-grid { grid-template-columns: 1fr; gap: 30px; }
+      .hero { padding: 60px 0 50px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="stars" id="stars"></div>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">
+        <img src="mars-visual-avatar.png" alt="KrastVisual">
+        Krast<span>Visual</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#features">Фичи</a></li>
+        <li><a href="#about">О моде</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#" class="btn btn-primary" style="padding: 10px 22px;">Скачать</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="badge"><span class="dot"></span> Совместим с Minecraft 1.21.11</div>
+        <h1>KrastVisual —<br>визуалы нового уровня</h1>
+        <p>
+          KrastVisual — это топовый легит мод визуалы для Minecraft 1.21.11.
+          Невероятная графика, плавный FPS и полный вайб. Улучши свою игру за одну установку.
+        </p>
+        <div class="hero-actions">
+          <a href="javascript:void(0)" id="download-top" class="btn btn-primary btn-download" onclick="handleDownload()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            Скачать визуалы
+          </a>
+          <a href="#about" class="btn btn-ghost">Подробнее</a>
+        </div>
+        <p style="margin-top: 16px; font-weight: 700; color: #34d399; font-size: 1rem; display: inline-flex; align-items: center; gap: 8px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          В клиенте 0 rage-функций
+        </p>
+        <p class="version-line">Версия <b>1.21.11</b> · Легит · Бесплатно · 100% безопасно</p>
+
+        <div class="stats">
+          <div class="stat"><b>1.21.11</b><span>Поддержка версии</span></div>
+          <div class="stat"><b>100%</b><span>Легит и безопасно</span></div>
+          <div class="stat"><b>+FPS</b><span>Оптимизация</span></div>
+          <div class="stat"><b>24/7</b><span>Поддержка</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <h2 class="section-title">Что внутри KrastVisual</h2>
+        <p class="section-sub">KrastVisual — это паста клиент noverlose, из которого были вырезаны все rage и запрещённые функции!</p>
+
+        <div class="features">
+          <div class="feature">
+            <div class="feature-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#c084fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+              </svg>
+            </div>
+            <h3>Максимальный FPS</h3>
+            <p>Тщательная оптимизация: визуалы не тормозят игру даже на средних ПК. Плавный FPS в любых биомах.</p>
+          </div>
+          <div class="feature">
+            <div class="feature-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#c084fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+              </svg>
+            </div>
+            <h3>100% легит</h3>
+            <p>Только честные визуальные улучшения. Без читов и запрещённого функционала — играй на любых серверах.</p>
+          </div>
+          <div class="feature">
+            <div class="feature-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#c084fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"></path>
+              </svg>
+            </div>
+            <h3>Простая установка</h3>
+            <p>Один клик — и готово. Никаких сложных настроек. Подробная инструкция и установщик в комплекте.</p>
+          </div>
+          <div class="feature">
+            <div class="feature-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#c084fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                <path d="M3 9h18M9 21V9"></path>
+              </svg>
+            </div>
+            <h3>Кастомные текстуры</h3>
+            <p>Детализированные текстуры блоков, мобов и предметов в высоком разрешении. Красиво во всех деталях.</p>
+          </div>
+          <div class="feature">
+            <div class="feature-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#c084fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z"></path>
+                <path d="M12 6v6l4 2"></path>
+              </svg>
+            </div>
+            <h3>Постоянные обновления</h3>
+            <p>Мод активно развивается: новые эффекты и фиксы выходят регулярно. Подпишись, чтобы не пропустить.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <div class="container about-grid">
+        <div>
+          <h2>Что такое <span>KrastVisual?</span></h2>
+          <p>
+            KrastVisual — это бесплатные легитные визуалы, в которых есть топовые
+            визуальные функции, за которые не забанят! Скриншоты клиента можно увидеть ниже!
+          </p>
+          <ul class="about-list">
+            <li>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              Не влияет на геймплей и баланс
+            </li>
+            <li>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              Не содержит вирусов и вредоносного кода
+            </li>
+            <li>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              Поддержка версии Minecraft 1.21.11
+            </li>
+            <li>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              Простая установка за один клик
+            </li>
+          </ul>
+        </div>
+        <div class="legit-box">
+          <h3>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"></path>
+            </svg>
+            Гарантия легитности
+          </h3>
+          <p>
+            KrastVisual содержит только визуальные улучшения и оптимизацию графики.
+            Мод не даёт игровых преимуществ, поэтому его можно использовать
+            на любых серверах — включая серверы со строгим анти-читом.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="screenshots">
+      <div class="container">
+        <h2 class="section-title">Скриншоты клиента</h2>
+        <p class="section-sub">Смотри, как KrastVisual выглядит в игре.</p>
+        <div class="screenshots">
+          <div class="screenshot">
+            <img src="mars-visual-avatar.png" alt="Скриншот KrastVisual">
+          </div>
+          <div class="screenshot">
+            <img src="mars-visual-avatar.png" alt="Скриншот KrastVisual">
+          </div>
+          <div class="screenshot">
+            <img src="mars-visual-avatar.png" alt="Скриншот KrastVisual">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="download" class="download">
+      <div class="container">
+        <h2>Готов улучшить свой Minecraft?</h2>
+        <p>
+          Скачай KrastVisual прямо сейчас — установка занимает меньше минуты.
+          Бесплатно, безопасно и с гарантией легитности.
+        </p>
+        <div class="download-meta">
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"></path></svg> Версия 1.21.11</span>
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"></path></svg> Бесплатно</span>
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"></path></svg> 100% легит</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <h2 class="section-title">Частые вопросы</h2>
+        <p class="section-sub">Не нашёл ответа? Напиши нам — всегда на связи.</p>
+        <div class="faq">
+          <div class="faq-item">
+            <button class="faq-q">KrastVisual — это чит?</button>
+            <div class="faq-a">
+              Нет. KrastVisual — это 100% легит мод с визуальными улучшениями. Он не даёт
+              игровых преимуществ и не влияет на геймплей, поэтому безопасен для использования на любых серверах.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q">На каких версиях Minecraft работает?</button>
+            <div class="faq-a">
+              KrastVisual поддерживает Minecraft 1.21.11. Мы регулярно обновляем мод и следим
+              за выходом новых версий игры.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q">Снизится ли FPS после установки?</button>
+            <div class="faq-a">
+              Благодаря глубокой оптимизации KrastVisual почти не влияет на производительность,
+              а на некоторых системах даже улучшает её. Игра остаётся плавной даже на средних ПК.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q">Как установить KrastVisual?</button>
+            <div class="faq-a">
+              Скачай файл, запусти установщик и нажми «Установить». Готово! Подробная инструкция
+              прилагается вместе с загрузкой.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <a href="#" class="logo">
+        <img src="mars-visual-avatar.png" alt="KrastVisual">
+        Krast<span>Visual</span>
+      </a>
+      <p>Топовый легит мод визуалы для Minecraft 1.21.11 · © <span id="year"></span> KrastVisual</p>
+      <p style="margin-top: 6px; font-size: 0.88rem;">KrastVisual не связан с Mojang или Microsoft. Minecraft является товарным знаком Mojang AB.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast">Скачивание началось!</div>
+
+  <script>
+    const stars = document.getElementById('stars');
+    for (let i = 0; i < 90; i++) {
+      const s = document.createElement('div');
+      s.className = 'star';
+      const size = Math.random() * 2.4 + 0.6;
+      s.style.width = size + 'px';
+      s.style.height = size + 'px';
+      s.style.left = Math.random() * 100 + '%';
+      s.style.top = Math.random() * 100 + '%';
+      s.style.animationDuration = (Math.random() * 4 + 2) + 's';
+      s.style.animationDelay = (Math.random() * 5) + 's';
+      stars.appendChild(s);
+    }
+
+    document.querySelectorAll('.faq-q').forEach(btn => {
+      btn.addEventListener('click', () => {
+        btn.parentElement.classList.toggle('open');
+      });
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function handleDownload() {
+      window.open('https://disk.yandex.ru/d/hTmXwxbTcC13bw', '_blank');
+      const toast = document.getElementById('toast');
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+  </script>
+</body>
+</html>
